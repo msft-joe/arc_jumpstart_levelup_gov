@@ -4,6 +4,7 @@ $ArcBoxLogsDir = "$ArcBoxDir\Logs"
 Start-Transcript -Path $ArcBoxLogsDir\MonitorWorkbookLogonScript.log
 
 # Required for CLI commands
+az cloud set --name $Env:azureEnvironment
 az login --identity
 
 az account set -s $Env:subscriptionId

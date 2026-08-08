@@ -23,7 +23,10 @@ param windowsAdminPassword string
 param logAnalyticsWorkspaceName string = 'ArcBox-LA'
 
 @description('Target GitHub account')
-param githubAccount string = 'Azure'
+param githubAccount string = 'msft-joe'
+
+@description('Target GitHub repository')
+param githubRepository string = 'arc_jumpstart_levelup_gov'
 
 @description('Target GitHub branch')
 param githubBranch string = 'main'
@@ -41,7 +44,7 @@ param emailAddress string
 
 param location string = resourceGroup().location
 
-var templateBaseUrl = 'https://raw.githubusercontent.com/${githubAccount}/arc_jumpstart_levelup/${githubBranch}/azure_arc_servers_jumpstart/'
+var templateBaseUrl = 'https://raw.githubusercontent.com/${githubAccount}/${githubRepository}/${githubBranch}/azure_arc_servers_jumpstart/'
 
 module clientVmDeployment 'clientVm/clientVm.bicep' = {
   name: 'clientVmDeployment'

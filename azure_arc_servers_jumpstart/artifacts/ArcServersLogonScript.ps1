@@ -11,11 +11,12 @@ $nestedVMArcBoxDir = $Env:ArcBoxDir
 $tenantId = $env:spnTenantId
 $subscriptionId = $env:subscriptionId
 $azureLocation = $env:azureLocation
+$azureEnvironment = $env:azureEnvironment
 $resourceGroup = $env:resourceGroup
 $changeTrackingDCR = $env:changeTrackingDCR
 $vmInsightsDCR = $env:vmInsightsDCR
 
-# Moved VHD storage account details here to keep only in place to prevent duplicates.
+# VHD assets are hosted in the original public Azure Storage account.
 $vhdSourceFolder = "https://jumpstartprodsg.blob.core.windows.net/arcbox/vbd/*"
 
 # Archive exising log file and crate new one
@@ -98,6 +99,7 @@ if (-not $($cliDir.Parent.Attributes.HasFlag([System.IO.FileAttributes]::Hidden)
 # Install Azure CLI extensions
 Write-Header "Az CLI extensions"
 
+az cloud set --name $azureEnvironment
 az config set extension.use_dynamic_install=yes_without_prompt --only-show-errors
 
 @("ssh", "log-analytics-solution", "connectedmachine", "monitor-control-service") |
@@ -111,7 +113,7 @@ az login --identity
 az account set -s $subscriptionId
 
 Write-Header "Az PowerShell Login"
-Connect-AzAccount -Identity -Tenant $tenantId -Subscription $subscriptionId
+Connect-AzAccount -Identity -Tenant $tenantId -Subscription $subscriptionId -Environment $azureEnvironment
 
 # Enable defender for cloud for SQL Server
 # Get workspace information

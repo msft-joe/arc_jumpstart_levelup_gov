@@ -5,6 +5,9 @@
         "spnTenantId": {
             "value": "<your spn tenant id>"
         },
+        "azureEnvironment": {
+            "value": "AzureUSGovernment"
+        },
         "windowsAdminUsername": {
             "value": "arcdemo"
         },

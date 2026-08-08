@@ -16,6 +16,16 @@
         "description": "Azure AD tenant id for your service principal"
       }
     },
+    "azureEnvironment": {
+      "type": "string",
+      "defaultValue": "AzureUSGovernment",
+      "allowedValues": [
+        "AzureUSGovernment"
+      ],
+      "metadata": {
+        "description": "Azure cloud environment used by post-deployment scripts"
+      }
+    },
     "clientVmSku": {
       "type": "string",
       "allowedValues": [
@@ -50,9 +60,16 @@
     },
     "githubAccount": {
       "type": "string",
-      "defaultValue": "Azure",
+      "defaultValue": "msft-joe",
       "metadata": {
         "description": "Target GitHub account"
+      }
+    },
+    "githubRepository": {
+      "type": "string",
+      "defaultValue": "arc_jumpstart_levelup_gov",
+      "metadata": {
+        "description": "Target GitHub repository"
       }
     },
     "githubBranch": {
@@ -89,7 +106,7 @@
   },
   "variables": {
     "deployBastion": false,
-    "templateBaseUrl": "[format('https://raw.githubusercontent.com/{0}/arc_jumpstart_levelup/{1}/azure_arc_servers_jumpstart/', parameters('githubAccount'), parameters('githubBranch'))]"
+    "templateBaseUrl": "[format('https://raw.githubusercontent.com/{0}/{1}/{2}/azure_arc_servers_jumpstart/', parameters('githubAccount'), parameters('githubRepository'), parameters('githubBranch'))]"
   },
   "resources": [
     {
@@ -110,6 +127,9 @@
           },
           "spnTenantId": {
             "value": "[parameters('spnTenantId')]"
+          },
+          "azureEnvironment": {
+            "value": "[parameters('azureEnvironment')]"
           },
           "workspaceName": {
             "value": "[parameters('logAnalyticsWorkspaceName')]"
@@ -219,6 +239,12 @@
               "metadata": {
                 "description": "Tenant id of the service principal"
               }
+            },
+            "azureEnvironment": {
+              "type": "string",
+              "allowedValues": [
+                "AzureUSGovernment"
+              ]
             },
             "acceptEula": {
               "type": "string",
@@ -427,7 +453,7 @@
                   "fileUris": [
                     "[uri(parameters('templateBaseUrl'), 'artifacts/Bootstrap.ps1')]"
                   ],
-                  "commandToExecute": "[format('powershell.exe -ExecutionPolicy Bypass -File Bootstrap.ps1 -adminUsername {0} -adminPassword {1} -spnTenantId {2} -spnAuthority {3} -subscriptionId {4} -resourceGroup {5} -acceptEula {6} -azureLocation {7} -stagingStorageAccountName {8} -workspaceName {9} -templateBaseUrl {10} -rdpPort {11} -sshPort {12} -changeTrackingDCR {13} -vmInsightsDCR {14}', parameters('windowsAdminUsername'), parameters('windowsAdminPassword'), parameters('spnTenantId'), parameters('spnAuthority'), subscription().subscriptionId, resourceGroup().name, parameters('acceptEula'), parameters('location'), parameters('stagingStorageAccountName'), parameters('workspaceName'), parameters('templateBaseUrl'), parameters('rdpPort'), parameters('sshPort'), parameters('changeTrackingDCR'), parameters('vmInsightsDCR'))]"
+                  "commandToExecute": "[format('powershell.exe -ExecutionPolicy Bypass -File Bootstrap.ps1 -adminUsername {0} -adminPassword {1} -spnTenantId {2} -spnAuthority {3} -subscriptionId {4} -resourceGroup {5} -acceptEula {6} -azureLocation {7} -stagingStorageAccountName {8} -workspaceName {9} -templateBaseUrl {10} -rdpPort {11} -sshPort {12} -changeTrackingDCR {13} -vmInsightsDCR {14} -azureEnvironment {15}', parameters('windowsAdminUsername'), parameters('windowsAdminPassword'), parameters('spnTenantId'), parameters('spnAuthority'), subscription().subscriptionId, resourceGroup().name, parameters('acceptEula'), parameters('location'), parameters('stagingStorageAccountName'), parameters('workspaceName'), parameters('templateBaseUrl'), parameters('rdpPort'), parameters('sshPort'), parameters('changeTrackingDCR'), parameters('vmInsightsDCR'), parameters('azureEnvironment'))]"
                 }
               },
               "dependsOn": [

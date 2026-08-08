@@ -50,9 +50,16 @@
     },
     "githubAccount": {
       "type": "string",
-      "defaultValue": "Azure",
+      "defaultValue": "msft-joe",
       "metadata": {
         "description": "Target GitHub account"
+      }
+    },
+    "githubRepository": {
+      "type": "string",
+      "defaultValue": "arc_jumpstart_levelup_gov",
+      "metadata": {
+        "description": "Target GitHub repository"
       }
     },
     "githubBranch": {
@@ -89,7 +96,7 @@
   },
   "variables": {
     "deployBastion": false,
-    "templateBaseUrl": "[format('https://raw.githubusercontent.com/{0}/arc_jumpstart_levelup/{1}/azure_arc_servers_jumpstart/', parameters('githubAccount'), parameters('githubBranch'))]"
+    "templateBaseUrl": "[format('https://raw.githubusercontent.com/{0}/{1}/{2}/azure_arc_servers_jumpstart/', parameters('githubAccount'), parameters('githubRepository'), parameters('githubBranch'))]"
   },
   "resources": [
     {

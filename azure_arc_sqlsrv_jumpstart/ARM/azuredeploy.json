@@ -45,7 +45,14 @@
       "metadata": {
         "description": "Target GitHub account"
       },
-      "defaultValue": "azure"
+      "defaultValue": "msft-joe"
+    },
+    "githubRepository": {
+      "type": "string",
+      "metadata": {
+        "description": "Target GitHub repository"
+      },
+      "defaultValue": "arc_jumpstart_levelup_gov"
     },
     "githubBranch": {
       "type": "string",
@@ -77,7 +84,7 @@
     }
   },
   "variables": {
-    "templateBaseUrl": "[concat('https://raw.githubusercontent.com/', parameters('githubAccount'), '/arc_jumpstart_levelup/', parameters('githubBranch'), '/azure_arc_sqlsrv_jumpstart/')]",
+    "templateBaseUrl": "[concat('https://raw.githubusercontent.com/', parameters('githubAccount'), '/', parameters('githubRepository'), '/', parameters('githubBranch'), '/azure_arc_sqlsrv_jumpstart/')]",
     "clientVmTemplateUrl": "[uri(variables('templateBaseUrl'), 'ARM/clientVm/clientVm.json')]",
     "mgmtTemplateUrl": "[uri(variables('templateBaseUrl'), 'ARM/mgmt/mgmtArtifacts.json')]"
   },
