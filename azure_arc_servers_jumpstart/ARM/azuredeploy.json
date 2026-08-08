@@ -4021,6 +4021,7 @@
               "properties": {
                 "displayName": "Unexpected System Shutdown",
                 "description": "Monitor Alert for Unexpected System Shutdown",
+                "skipQueryValidation": true,
                 "severity": "[variables('alertsSeverity')]",
                 "enabled": true,
                 "evaluationFrequency": "[variables('evaluationFrequency')]",

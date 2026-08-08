@@ -3016,6 +3016,7 @@ resource Unexpected_System_Shutdown 'microsoft.insights/scheduledqueryrules@2021
   properties: {
     displayName: 'Unexpected System Shutdown'
     description: 'Monitor Alert for Unexpected System Shutdown'
+    skipQueryValidation: true
     severity: alertsSeverity
     enabled: true
     evaluationFrequency: evaluationFrequency
