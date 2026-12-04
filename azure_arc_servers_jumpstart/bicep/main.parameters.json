@@ -3,22 +3,22 @@
     "contentVersion": "1.0.0.0",
     "parameters": {
         "spnTenantId": {
-            "value": "<your spn tenant id>"
+            "value": "03f141f3-496d-4319-bbea-a3e9286cab10"
         },
         "windowsAdminUsername": {
             "value": "arcdemo"
         },
         "windowsAdminPassword": {
-            "value": "<your windows admin password>"
+            "value": "Arcboxlabs@12345"
         },
         "clientVmSku": {
-            "value": "<Choose the VM SKU for the client VM>" 
+            "value": "Standard_E8s_v5" 
         },
         "logAnalyticsWorkspaceName": {
-            "value": "<your unique Log Analytics workspace name>"
+            "value": "ArcBox-LA"
         },
         "emailAddress": {
-            "value": "<Your email address for alerts>"
+            "value": "joemcclain@fedairs.onmicrosoft.us"
         }
     }
 }
